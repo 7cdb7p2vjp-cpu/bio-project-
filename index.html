@@ -1,0 +1,704 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Профессии будущего | Digital Future</title>
+<style>
+:root {
+  --bg: #080f1e;
+  --surface: #111d32;
+  --surface2: #182943;
+  --primary: #53e0d0;
+  --secondary: #8b7cff;
+  --text: #f1f5ff;
+  --muted: #9aabc3;
+  --green: #31d69b;
+  --red: #ff687d;
+  --border: rgba(255,255,255,.09);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.65;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container { width: min(1100px, 90%); margin: auto; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(8,15,30,.93);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+nav { display: flex; gap: 25px; flex-wrap: wrap; }
+
+nav a { color: var(--muted); font-size: 14px; transition: .2s; }
+nav a:hover { color: var(--primary); }
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 80% 35%, rgba(83,224,208,.15), transparent 38%),
+    radial-gradient(ellipse at 20% 80%, rgba(139,124,255,.16), transparent 35%);
+}
+
+.hero-content { max-width: 750px; padding: 90px 0; }
+
+.tag {
+  display: inline-block;
+  color: var(--primary);
+  border: 1px solid rgba(83,224,208,.3);
+  background: rgba(83,224,208,.08);
+  padding: 7px 15px;
+  border-radius: 30px;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: clamp(38px, 7vw, 68px);
+  line-height: 1.1;
+  margin-bottom: 25px;
+  letter-spacing: -2px;
+}
+
+.gradient {
+  background: linear-gradient(90deg,var(--primary),var(--secondary));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p { color: var(--muted); max-width: 600px; font-size: 18px; margin-bottom: 30px; }
+
+.btn {
+  display: inline-block;
+  border: 0;
+  cursor: pointer;
+  padding: 14px 25px;
+  border-radius: 12px;
+  background: linear-gradient(100deg,var(--primary),#75bfff);
+  color: #071521;
+  font-weight: 800;
+  font-size: 15px;
+  transition: .25s;
+}
+
+.btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(83,224,208,.2); }
+
+section { padding: 85px 0; }
+
+.section-label {
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.section-title { font-size: clamp(28px,4vw,42px); margin-bottom: 15px; }
+.section-desc { color: var(--muted); max-width: 700px; margin-bottom: 40px; }
+
+.intro {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.intro-text { color: var(--muted); }
+.intro-text p { margin-bottom: 15px; }
+
+.stat-card {
+  background: linear-gradient(140deg,var(--surface2),var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px;
+}
+
+.stat-number { font-size: 48px; font-weight: 800; color: var(--primary); }
+.stat-card p { color: var(--muted); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 25px;
+  border-radius: 18px;
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(83,224,208,.45);
+  background: var(--surface2);
+}
+
+.card-icon { font-size: 32px; margin-bottom: 15px; }
+.card h3 { margin-bottom: 10px; font-size: 19px; }
+.card p { color: var(--muted); font-size: 14px; }
+
+.skills { background: #0c1729; }
+
+.skill-list { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.skill {
+  border: 1px solid rgba(83,224,208,.25);
+  color: var(--primary);
+  padding: 11px 17px;
+  border-radius: 30px;
+  background: rgba(83,224,208,.06);
+  font-size: 14px;
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.timeline-item {
+  border-left: 2px solid var(--primary);
+  padding: 5px 0 5px 20px;
+}
+
+.timeline-item strong { color: var(--primary); display: block; margin-bottom: 8px; }
+.timeline-item p { color: var(--muted); font-size: 14px; }
+
+#quiz { background: #0c1729; }
+
+.quiz-box {
+  max-width: 760px;
+  margin: 35px auto 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 30px;
+}
+
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.progress {
+  height: 7px;
+  background: #26344a;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg,var(--primary),var(--secondary));
+  transition: .3s;
+}
+
+.question { font-size: 22px; margin-bottom: 22px; }
+
+.answers { display: grid; gap: 12px; }
+
+.answer {
+  text-align: left;
+  padding: 15px 18px;
+  background: #17263e;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: .2s;
+}
+
+.answer:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: #203650;
+}
+
+.answer.correct {
+  background: rgba(49,214,155,.14);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.answer.wrong {
+  background: rgba(255,104,125,.13);
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.answer:disabled { cursor: default; }
+
+.feedback {
+  margin-top: 18px;
+  padding: 15px;
+  border-radius: 12px;
+  display: none;
+  font-size: 14px;
+}
+
+.feedback.show { display: block; }
+.feedback.good { background: rgba(49,214,155,.1); color: var(--green); }
+.feedback.bad { background: rgba(255,104,125,.1); color: #ff9baa; }
+
+.quiz-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 25px; }
+
+.next-btn { display: none; }
+
+.result { text-align: center; display: none; padding: 20px 0; }
+.result-score { font-size: 65px; font-weight: 800; color: var(--primary); margin: 15px 0; }
+.result p { color: var(--muted); margin-bottom: 25px; }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 30px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media(max-width:750px) {
+  .nav { flex-direction: column; padding: 15px 0; }
+  nav { justify-content: center; gap: 14px; }
+  .intro { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr 1fr; }
+  .timeline { grid-template-columns: 1fr; }
+  .hero { min-height: 480px; }
+}
+
+@media(max-width:480px) {
+  .grid { grid-template-columns: 1fr; }
+  .quiz-box { padding: 20px 15px; }
+  .question { font-size: 19px; }
+  .quiz-actions { gap: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">FUTURE<span class="gradient">.PRO</span></div>
+    <nav>
+      <a href="#about">О проекте</a>
+      <a href="#theory">Профессии</a>
+      <a href="#skills">Навыки</a>
+      <a href="#quiz">Тест</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="tag">DIGITAL FUTURE · 2026</div>
+      <h1>Мир меняется.<br><span class="gradient">Профессии тоже.</span></h1>
+      <p>
+        Искусственный интеллект, робототехника и новые технологии
+        меняют рынок труда. Узнай, какие профессии будут определять будущее.
+      </p>
+      <a class="btn" href="#quiz">Пройти тест →</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-label">01 / Введение</div>
+    <div class="intro">
+      <div>
+        <h2 class="section-title">Что такое профессии будущего?</h2>
+        <div class="intro-text">
+          <p>
+            Профессии будущего — это специальности, которые развиваются
+            вместе с технологиями, наукой и изменениями общества.
+          </p>
+          <p>
+            Сегодня появляются новые направления работы, а привычные
+            профессии получают современные инструменты. Искусственный
+            интеллект помогает анализировать данные, роботы выполняют
+            сложные задачи, а цифровые технологии открывают новые возможности.
+          </p>
+          <p>
+            Поэтому важно не только выбрать профессию, но и научиться
+            адаптироваться к изменениям, постоянно получать новые знания
+            и развивать свои навыки.
+          </p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">∞</div>
+        <h3>Возможности будущего</h3>
+        <p>Технологический прогресс создаёт новые направления для обучения, развития и профессионального роста.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="theory">
+  <div class="container">
+    <div class="section-label">02 / Основные направления</div>
+    <h2 class="section-title">Профессии, которые меняют мир</h2>
+    <p class="section-desc">
+      Познакомься с несколькими перспективными направлениями,
+      связанными с развитием науки и технологий.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>Инженер робототехники</h3>
+        <p>Создаёт и совершенствует роботов, которые помогают людям в промышленности, медицине и повседневной жизни.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🧠</div>
+        <h3>Специалист по ИИ</h3>
+        <p>Разрабатывает системы искусственного интеллекта, способные анализировать информацию и решать сложные задачи.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🧬</div>
+        <h3>Биоинженер</h3>
+        <p>Применяет биологию и инженерные методы для создания новых медицинских и биотехнологических решений.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔐</div>
+        <h3>Специалист по кибербезопасности</h3>
+        <p>Защищает цифровые системы, информацию и компьютерные сети от киберугроз.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🌱</div>
+        <h3>Экологические технологии</h3>
+        <p>Разрабатывает решения для защиты окружающей среды и рационального использования ресурсов.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🚀</div>
+        <h3>Инженер космических систем</h3>
+        <p>Участвует в разработке спутников, космических аппаратов и технологий исследования космоса.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="container">
+    <div class="section-label">03 / Развитие</div>
+    <h2 class="section-title">Какие навыки будут важны?</h2>
+    <p class="section-desc">
+      Для успешной работы в будущем важно сочетать технические знания
+      с умением мыслить, общаться и учиться.
+    </p>
+
+    <div class="skill-list">
+      <span class="skill">Критическое мышление</span>
+      <span class="skill">Цифровая грамотность</span>
+      <span class="skill">Работа с ИИ</span>
+      <span class="skill">Креативность</span>
+      <span class="skill">Коммуникация</span>
+      <span class="skill">Решение проблем</span>
+      <span class="skill">Адаптивность</span>
+      <span class="skill">Знание языков</span>
+      <span class="skill">Самообучение</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-label">04 / Перспектива</div>
+    <h2 class="section-title">Как подготовиться к будущему?</h2>
+    <p class="section-desc">Профессиональное развитие — это постепенный процесс.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <strong>01. Изучай новое</strong>
+        <p>Знакомься с технологиями, наукой и современными направлениями работы.</p>
+      </div>
+      <div class="timeline-item">
+        <strong>02. Развивай навыки</strong>
+        <p>Учись работать с цифровыми инструментами, анализировать информацию и решать задачи.</p>
+      </div>
+      <div class="timeline-item">
+        <strong>03. Пробуй на практике</strong>
+        <p>Создавай проекты, участвуй в исследованиях и проверяй свои интересы на практике.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="container">
+    <div class="section-label">05 / Проверка знаний</div>
+    <h2 class="section-title">Проверь свои знания</h2>
+    <p class="section-desc">
+      Ответь на 10 вопросов и узнай, насколько хорошо ты разбираешься
+      в профессиях будущего.
+    </p>
+
+    <div class="quiz-box">
+      <div id="quiz-content">
+        <div class="quiz-top">
+          <span id="question-number">Вопрос 1 из 10</span>
+          <span id="score">Баллы: 0</span>
+        </div>
+
+        <div class="progress">
+          <div class="progress-fill" id="progress"></div>
+        </div>
+
+        <h3 class="question" id="question"></h3>
+        <div class="answers" id="answers"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <div class="quiz-actions">
+          <span id="answered" style="color:var(--muted);font-size:13px">Выбери один ответ</span>
+          <button class="btn next-btn" id="next">Следующий вопрос →</button>
+        </div>
+      </div>
+
+      <div class="result" id="result">
+        <div class="section-label">Тест завершён</div>
+        <h2>Твой результат</h2>
+        <div class="result-score" id="result-score">0/10</div>
+        <h3 id="result-level"></h3>
+        <p id="result-text"></p>
+        <button class="btn" onclick="restartQuiz()">Пройти тест заново</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    FUTURE.PRO — Проект «Профессии будущего» · 2026
+  </div>
+</footer>
+
+<script>
+const questions = [
+  {
+    q: "Что изучает специалист по искусственному интеллекту?",
+    a: ["Только историю", "Создание интеллектуальных систем", "Строительство дорог", "Выращивание растений"],
+    correct: 1,
+    info: "Специалист по ИИ разрабатывает системы, которые могут анализировать данные и выполнять интеллектуальные задачи."
+  },
+  {
+    q: "Чем занимается инженер робототехники?",
+    a: ["Создаёт и программирует роботов", "Пишет книги", "Изучает древние языки", "Продаёт одежду"],
+    correct: 0,
+    info: "Инженер робототехники проектирует, создаёт и совершенствует роботизированные системы."
+  },
+  {
+    q: "Какова главная задача специалиста по кибербезопасности?",
+    a: ["Создавать видеоигры", "Проектировать здания", "Защищать данные и системы", "Изучать климат"],
+    correct: 2,
+    info: "Кибербезопасность направлена на защиту информации, сетей и цифровых систем."
+  },
+  {
+    q: "Какая технология позволяет машинам обучаться на основе данных?",
+    a: ["Bluetooth", "Машинное обучение", "Печать", "Радиосвязь"],
+    correct: 1,
+    info: "Машинное обучение — направление ИИ, позволяющее системам находить закономерности в данных."
+  },
+  {
+    q: "Чем занимается биоинженер?",
+    a: ["Создаёт музыкальные инструменты", "Управляет самолётами", "Работает с биологическими системами и технологиями", "Ремонтирует дороги"],
+    correct: 2,
+    info: "Биоинженерия объединяет биологию, технологии и инженерные методы."
+  },
+  {
+    q: "Почему цифровая грамотность важна для будущих профессий?",
+    a: ["Она нужна только программистам", "Она помогает работать с современными технологиями", "Она заменяет все знания", "Она не имеет значения"],
+    correct: 1,
+    info: "Цифровая грамотность помогает эффективно и безопасно использовать современные технологии."
+  },
+  {
+    q: "Какой навык помогает адаптироваться к изменениям рынка труда?",
+    a: ["Отказ от обучения", "Избегание технологий", "Готовность постоянно учиться", "Использование только старых методов"],
+    correct: 2,
+    info: "Постоянное обучение помогает осваивать новые инструменты и адаптироваться к изменениям."
+  },
+  {
+    q: "Какова задача экологического инженера?",
+    a: ["Создание решений для защиты окружающей среды", "Разработка компьютерных игр", "Обслуживание банков", "Создание рекламы"],
+    correct: 0,
+    info: "Экологические специалисты разрабатывают технологии и решения для снижения воздействия на природу."
+  },
+  {
+    q: "Что может делать искусственный интеллект?",
+    a: ["Самостоятельно заменить все профессии", "Анализировать данные и помогать решать задачи", "Работать без электричества", "Полностью исключить ошибки"],
+    correct: 1,
+    info: "ИИ может анализировать данные и помогать людям, но его результаты требуют проверки."
+  },
+  {
+    q: "Что наиболее важно при выборе профессии будущего?",
+    a: ["Ориентироваться только на моду", "Никогда не менять интересы", "Учитывать интересы, способности и развитие технологий", "Выбирать профессию случайно"],
+    correct: 2,
+    info: "Выбор профессии стоит основывать на личных интересах, способностях и понимании изменений в мире."
+  }
+];
+
+let current = 0;
+let points = 0;
+let locked = false;
+
+const questionEl = document.getElementById("question");
+const answersEl = document.getElementById("answers");
+const feedbackEl = document.getElementById("feedback");
+const nextBtn = document.getElementById("next");
+
+function showQuestion() {
+  locked = false;
+  const item = questions[current];
+
+  document.getElementById("question-number").textContent =
+    `Вопрос ${current + 1} из ${questions.length}`;
+
+  document.getElementById("score").textContent = `Баллы: ${points}`;
+  document.getElementById("progress").style.width =
+    `${(current / questions.length) * 100}%`;
+
+  questionEl.textContent = item.q;
+  answersEl.innerHTML = "";
+  feedbackEl.className = "feedback";
+  feedbackEl.textContent = "";
+  nextBtn.style.display = "none";
+  document.getElementById("answered").textContent = "Выбери один ответ";
+
+  item.a.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.textContent = `${String.fromCharCode(65 + index)}. ${answer}`;
+    button.addEventListener("click", () => chooseAnswer(index));
+    answersEl.appendChild(button);
+  });
+}
+
+function chooseAnswer(index) {
+  if (locked) return;
+  locked = true;
+
+  const item = questions[current];
+  const buttons = answersEl.querySelectorAll(".answer");
+
+  buttons.forEach((button, i) => {
+    button.disabled = true;
+    if (i === item.correct) button.classList.add("correct");
+    if (i === index && i !== item.correct) button.classList.add("wrong");
+  });
+
+  if (index === item.correct) {
+    points++;
+    feedbackEl.textContent = "Правильно! " + item.info;
+    feedbackEl.className = "feedback show good";
+  } else {
+    feedbackEl.textContent = "Неверно. " + item.info;
+    feedbackEl.className = "feedback show bad";
+  }
+
+  document.getElementById("score").textContent = `Баллы: ${points}`;
+  document.getElementById("answered").textContent = "Ответ принят";
+  nextBtn.style.display = "inline-block";
+}
+
+nextBtn.addEventListener("click", () => {
+  current++;
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+});
+
+function showResult() {
+  document.getElementById("quiz-content").style.display = "none";
+  document.getElementById("result").style.display = "block";
+  document.getElementById("progress").style.width = "100%";
+
+  const percent = Math.round(points / questions.length * 100);
+  document.getElementById("result-score").textContent =
+    `${points}/${questions.length}`;
+
+  let level, message;
+
+  if (percent >= 90) {
+    level = "Отличный результат!";
+    message = "Ты отлично разбираешься в профессиях будущего и современных технологиях.";
+  } else if (percent >= 70) {
+    level = "Хороший результат!";
+    message = "У тебя хорошие знания. Продолжай изучать новые технологии.";
+  } else if (percent >= 50) {
+    level = "Неплохое начало!";
+    message = "Ты знаешь основы темы. Повтори теоретический материал и попробуй ещё раз.";
+  } else {
+    level = "Есть куда расти!";
+    message = "Изучи разделы сайта ещё раз. Это поможет лучше понять тему.";
+  }
+
+  document.getElementById("result-level").textContent = level;
+  document.getElementById("result-text").textContent =
+    `${percent}% правильных ответов. ${message}`;
+}
+
+function restartQuiz() {
+  current = 0;
+  points = 0;
+  document.getElementById("quiz-content").style.display = "block";
+  document.getElementById("result").style.display = "none";
+  showQuestion();
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
